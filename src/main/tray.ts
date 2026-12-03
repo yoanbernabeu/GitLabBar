@@ -160,6 +160,14 @@ class TrayManager {
       },
     });
 
+    // Show the window on the current Space (and over full-screen apps) instead of
+    // making macOS switch to the Space the window was first created on.
+    // skipTransformProcessType keeps the Dock icon hidden.
+    this.menuWindow.setVisibleOnAllWorkspaces(true, {
+      visibleOnFullScreen: true,
+      skipTransformProcessType: true,
+    });
+
     // Save window size when resized
     this.menuWindow.on('resize', () => {
       if (this.menuWindow && !this.menuWindow.isDestroyed()) {
